@@ -1,3 +1,4 @@
+import { playRefusalAlreadyMoving } from "../src/sonos-transport.js";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -57,6 +58,15 @@ test("queue writes retry 701/711 once and log the new topology", () => {
   assert.match(clearSrc, /isQueueWriteRefusal\(err\)/);
   assert.match(clearSrc, /clearZoneCache\(\)/);
   assert.match(clearSrc, /topology:/);
+});
+
+test("a Play 701 is success when the queue is already moving", () => {
+  assert.equal(playRefusalAlreadyMoving("PLAYING"), true);
+  assert.equal(playRefusalAlreadyMoving("TRANSITIONING"), true);
+  assert.equal(playRefusalAlreadyMoving("playing"), true);
+  assert.equal(playRefusalAlreadyMoving("STOPPED"), false);
+  assert.equal(playRefusalAlreadyMoving("PAUSED_PLAYBACK"), false);
+  assert.equal(playRefusalAlreadyMoving(""), false);
 });
 
 test("Play, Pause, Next, and Previous retry once on 701/711", () => {

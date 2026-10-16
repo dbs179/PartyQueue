@@ -8,6 +8,7 @@ import {
   isTransportRefusalError,
   orderTopologyProbeDevices,
   resetDeviceDriftForTests,
+  applyLibraryCoordinators,
   resolveCoordinator,
   setZoneCacheAgeForTests,
   settleTopologyFlightForTests,
@@ -40,6 +41,26 @@ test("isQueueWriteRefusal retries coordinator moves and transport refusals", () 
     true
   );
   assert.equal(isQueueWriteRefusal(new Error("Sonos timeout")), false);
+});
+
+test("library coordinator follows the live group, not the startup pointer", () => {
+  const living = { Uuid: "living", Name: "Living Room", coordinator: undefined };
+  const office = { Uuid: "office", Name: "Office", coordinator: living };
+  applyLibraryCoordinators(
+    [living, office],
+    [
+      {
+        coordinator: { uuid: "office", name: "Office" },
+        members: [{ uuid: "office", name: "Office" }],
+      },
+      {
+        coordinator: { uuid: "living", name: "Living Room" },
+        members: [{ uuid: "living", name: "Living Room" }],
+      },
+    ]
+  );
+  assert.equal(office.coordinator, undefined);
+  assert.equal(living.coordinator, undefined);
 });
 
 test("isTransportRefusalError matches Sonos 701 and 711", () => {

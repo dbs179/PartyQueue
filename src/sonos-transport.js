@@ -155,6 +155,32 @@ export async function getAnnouncePlaybackContext() {
   };
 }
 
+/** Sonos returns 701 after SwitchToQueue when the queue has already started. */
+export function playRefusalAlreadyMoving(state) {
+  const s = String(state || "").toUpperCase();
+  return s === "PLAYING" || s === "TRANSITIONING";
+}
+
+async function playCoordinator(coordinator) {
+  try {
+    await coordinator.Play();
+  } catch (err) {
+    if (!isTransportRefusalError(err)) throw err;
+    let state = "";
+    try {
+      const transport = await coordinator.AVTransportService.GetTransportInfo();
+      state = transport?.CurrentTransportState || "";
+    } catch {
+      throw err;
+    }
+    if (playRefusalAlreadyMoving(state)) {
+      console.warn(`[play] Play refused but transport is ${state}`);
+      return;
+    }
+    throw err;
+  }
+}
+
 async function retryOnTransportRefusal(label, run) {
   try {
     return await run();
@@ -199,7 +225,11 @@ async function playOnce({ trackNumber } = {}) {
   } catch {
     /* best-effort — fall back to switching below */
   }
-  if (!onQueue) await coordinator.SwitchToQueue();
+  if (!onQueue) {
+    await coordinator.SwitchToQueue();
+    // SetAVTransportURI often starts the queue and then rejects an immediate Play.
+    await new Promise((r) => setTimeout(r, 300));
+  }
   await ensureOrderedPlayModeOn(coordinator);
   const n = Number(trackNumber);
   const alreadyOnTarget =
@@ -217,7 +247,7 @@ async function playOnce({ trackNumber } = {}) {
       throw err;
     }
   }
-  await coordinator.Play();
+  await playCoordinator(coordinator);
   await new Promise((r) => setTimeout(r, 200));
   try {
     const transport = await coordinator.AVTransportService.GetTransportInfo();
@@ -225,7 +255,7 @@ async function playOnce({ trackNumber } = {}) {
     // Only retry when clearly idle. TRANSITIONING/PLAYING means the first Play
     // took — a second Play can restart the current track (e.g. DJ TTS twice).
     if (state === "STOPPED" || state === "PAUSED_PLAYBACK") {
-      await coordinator.Play();
+      await playCoordinator(coordinator);
     }
   } catch (err) {
     if (isTransportRefusalError(err)) throw err;

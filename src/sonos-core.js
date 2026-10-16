@@ -595,6 +595,33 @@ function resolveCoordinatorCached(m, targetRoom) {
   return first.Coordinator ?? first;
 }
 
+/**
+ * Play/Pause/Next go through the library's remembered group coordinator.
+ * That pointer is set once at startup and only moves when zone events arrive.
+ * PartyQueue turns those events off, so after a regroup the button still
+ * talks to the old coordinator (which answers 701) while the queue and Now
+ * Playing read the speaker we actually selected.
+ *
+ * `coordinator` is the library's own field (the public name is `Coordinator`).
+ */
+export function applyLibraryCoordinators(devices, groups) {
+  const list = Array.isArray(devices) ? devices : [];
+  const byId = (member) =>
+    deviceForMember({ Devices: list }, member);
+  for (const group of groups || []) {
+    const coordinator = byId(group?.coordinator);
+    if (!coordinator) continue;
+    if (coordinator.coordinator) coordinator.coordinator = undefined;
+    for (const member of group?.members || []) {
+      const device = byId(member);
+      if (!device || device === coordinator || device.Uuid === coordinator.Uuid) {
+        continue;
+      }
+      if (device.coordinator !== coordinator) device.coordinator = coordinator;
+    }
+  }
+}
+
 // Resolve the target group from live topology: its real coordinator plus all
 // member devices. Uses the persisted/UI target room, then SONOS_ROOM from env;
 // otherwise the first group.
@@ -609,6 +636,7 @@ export async function resolveGroup(m, opts = {}) {
   }
 
   if (groups && groups.length) {
+    applyLibraryCoordinators(m?.Devices, groups);
     let group;
     if (targetRoom) {
       group = pickGroupByTarget(groups, targetRoom);
