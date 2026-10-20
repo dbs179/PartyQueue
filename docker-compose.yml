@@ -30,6 +30,14 @@ services:
       autoheal: "true"
       net.unraid.docker.icon: "${PUBLIC_BASE_URL:-http://127.0.0.1:8080}/icon.png"
     restart: unless-stopped
+    # Unraid's daemon default is 10m x 2, which rotated a party night off disk.
+    # These files live with the container and stay across `docker restart`.
+    # 50m x 5 is about 250MB, enough for several loud nights.
+    logging:
+      driver: json-file
+      options:
+        max-size: "50m"
+        max-file: "5"
 
   # Restarts labeled containers when Docker HEALTHCHECK fails (willfarrell/autoheal).
   autoheal:
