@@ -21,6 +21,7 @@ import {
   isRestoreSilenceUri,
 } from "./dj-volume-handoff.js";
 import { isBakedAnnounceUri } from "./dj-announce-bake.js";
+import { isOccasionShoutUri } from "./occasion-shouts.js";
 
 /** Seconds before track end when "skip into announce" seeks. */
 export const SEEK_END_LEAD_SEC = 1;
@@ -182,11 +183,19 @@ export function findUpcomingAnnounceHandoffPlan(items, currentTrack1Based) {
   if (i < 0 || i >= list.length) return null;
 
   // Skip any non-pad gap (shouldn't happen for seekNearEnd) until a pad.
-  while (
-    i < list.length &&
-    !isAnnounceQueuePad(queueItemUri(list[i]), queueItemTitle(list[i]))
-  ) {
-    i += 1;
+  // Occasion shouts are pads for Skip, but they are not a live TTS handoff.
+  while (i < list.length) {
+    const uri = queueItemUri(list[i]);
+    const title = queueItemTitle(list[i]);
+    if (isOccasionShoutUri(uri)) {
+      i += 1;
+      continue;
+    }
+    if (!isAnnounceQueuePad(uri, title)) {
+      i += 1;
+      continue;
+    }
+    break;
   }
   if (i >= list.length) return null;
 

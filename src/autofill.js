@@ -39,6 +39,7 @@ import {
 } from "./queue-preempt.js";
 import { normalizeMood, moodPack, moodLabel } from "./moods.js";
 import { holidayPack, selectableHolidayId } from "./holidays.js";
+import { clearSpecialOccasion, readSpecialOccasion } from "./occasion-special.js";
 import {
   presetGenres,
   presetIdForGenres,
@@ -352,8 +353,8 @@ async function tick() {
             similarCount: discoverEnabled ? similarCount : 0,
             filterExplicit,
             preemptGeneration: workGeneration,
-            mood,
-            holidayId,
+            mood: readSpecialOccasion() ? null : mood,
+            holidayId: readSpecialOccasion() ? null : holidayId,
           }
         );
         if (queueWorkWasPreempted(workGeneration)) return;
@@ -573,6 +574,7 @@ export function setAutoFill(on, ids, genreIds, moodId, holidayFlag, holidayAutoI
   }
   // Like the arrays: only update when explicitly provided (null clears).
   applyMoodAndHoliday(moodId, holidayFlag);
+  if (moodId || holidayFlag) clearSpecialOccasion();
   const autoIds = cleanAutoPlaylistIds(holidayAutoIds);
   if (autoIds !== undefined) holidayAutoPlaylistIds = autoIds;
   // Merge over the existing file so toggling the monitor doesn't wipe the host's
@@ -606,6 +608,7 @@ export function savePickerSelection(ids, genreIds, moodId, holidayFlag, holidayA
     genres = genreIds.length ? genreIds : null;
   }
   applyMoodAndHoliday(moodId, holidayFlag);
+  if (moodId || holidayFlag) clearSpecialOccasion();
   const autoIds = cleanAutoPlaylistIds(holidayAutoIds);
   if (autoIds !== undefined) holidayAutoPlaylistIds = autoIds;
   saveSettings({

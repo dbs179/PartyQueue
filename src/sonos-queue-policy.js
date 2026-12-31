@@ -14,6 +14,7 @@ import {
   originMetaForOccurrence,
 } from "./queue-origin.js";
 import { isBakedAnnounceUri } from "./dj-announce-bake.js";
+import { isOccasionShoutUri } from "./occasion-shouts.js";
 
 // Pure: pick the zone group that matches a target room name (coordinator or any
 // member, case-insensitive). Returns null when no match; callers fall back.
@@ -329,6 +330,7 @@ export function randomDjAnnouncePlan({
 export function isDjVoiceUri(uri) {
   return (
     isBakedAnnounceUri(uri) ||
+    isOccasionShoutUri(uri) ||
     /tts_proxy|\/media\/tts\//i.test(String(uri || ""))
   );
 }
@@ -355,6 +357,7 @@ export function isAnnounceQueuePad(uri, title = "") {
   return (
     isDjSilenceUri(uri) ||
     isDjVoiceUri(uri) ||
+    isOccasionShoutUri(uri) ||
     /PartyQueue Silence Bridge|PartyQueue Volume Ramp/i.test(String(title || ""))
   );
 }
@@ -609,7 +612,11 @@ export function findUpcomingAnnouncePadIndices(
     const it = list[i];
     const uri = it.TrackUri ?? it.uri;
     const title = it.Title ?? it.title ?? "";
-    if (isAnnounceQueuePad(uri, title)) indices.push(i + 1);
+    // Occasion shouts stay in the queue when a live guest shout supersedes
+    // leftover TTS pads. They are still pads for skip and insert glue.
+    if (isAnnounceQueuePad(uri, title) && !isOccasionShoutUri(uri)) {
+      indices.push(i + 1);
+    }
   }
   return indices;
 }

@@ -87,4 +87,6 @@ jobs:
           docker run --rm --entrypoint sh partyqueue:ci -c
           'command -v ffmpeg &&
           test -f /app/public/dj-silence-0.5s.mp3 &&
-          test -f /app/public/dj-silence-5s.mp3'
+          test -f /app/public/dj-silence-5s.mp3 &&
+          test -f /app/occasions/nye/shouts/occasion-nye-01.mp3 &&
+          test -f /app/public/banners/pc-banner-swinefeld-nye.jpg'

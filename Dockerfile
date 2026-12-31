@@ -22,6 +22,7 @@ RUN npm ci --omit=dev
 
 COPY src ./src
 COPY public ./public
+COPY occasions ./occasions
 COPY --from=client-build /app/public/js/dist ./public/js/dist
 
 # Drop root: the app only needs to write /app/data (stores, TTS, banners) and

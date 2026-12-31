@@ -38,6 +38,7 @@ import { createQueueUi } from "./queue-ui.js";
 import { createLyricsUi } from "./lyrics-ui.js";
 import { createLiveStreams } from "./live-streams.js";
 import { createMusicMixUi } from "./music-mix-ui.js";
+import { createSpecialUi } from "./special-ui.js";
 import {
   paintVolumeLabel,
   volumePollMs,
@@ -370,6 +371,12 @@ function syncAutoFillFromServer(enabled) {
 }
 function updateMixSelectionFromServer(party) {
   musicMix?.updateMixSelectionFromServer(party);
+  if (party && "specialOccasion" in party) {
+    specialUi?.applyState({
+      specialOccasion: party.specialOccasion,
+      label: party.specialOccasionLabel,
+    });
+  }
 }
 function updateMixGenreHeaderFromServer(np) {
   musicMix?.updateMixGenreHeaderFromServer(np);
@@ -1959,6 +1966,7 @@ const viewSuggestions = document.getElementById("view-suggestions");
 const viewSonos = document.getElementById("view-sonos");
 const viewMood = document.getElementById("view-mood");
 const viewMoodPresets = document.getElementById("view-mood-presets");
+const viewSpecial = document.getElementById("view-special");
 const viewGenres = document.getElementById("view-genres");
 const viewBooth = document.getElementById("view-booth");
 const openMemoryBtn = document.getElementById("open-memory");
@@ -2096,6 +2104,7 @@ const VIEWS = {
   sonos: viewSonos,
   mix: viewMood,
   "mood-presets": viewMoodPresets,
+  special: viewSpecial,
   genres: viewGenres,
   booth: viewBooth,
   join: viewJoin,
@@ -2299,6 +2308,7 @@ function showView(name) {
     // Public toggle hydrate — don't wait for playlists/genres.
     void loadAutoFill();
     if (target === "playlists") loadPlaylists();
+    if (target === "mix" || target === "special") void specialUi.load();
     if (target === "mix") updateMusicMixHubSummaries();
   }
   syncHostControlsVisibility();
@@ -2422,7 +2432,10 @@ let mixPanelReturnView = "mix";
 
 function isMixPanelView(name) {
   return (
-    name === "mood-presets" || name === "genres" || name === "playlists"
+    name === "mood-presets" ||
+    name === "special" ||
+    name === "genres" ||
+    name === "playlists"
   );
 }
 
@@ -2477,6 +2490,11 @@ playlistsUi = createPlaylistsUi(
   }
 );
 
+const specialUi = createSpecialUi({
+  fetchFn: fetch,
+  onChange: () => updateMusicMixHubSummaries(),
+});
+
 musicMix = createMusicMixUi(
   {
     genreChips: document.getElementById("genre-chips"),
@@ -2507,6 +2525,8 @@ musicMix = createMusicMixUi(
     adoptHolidayAutoIds: (holidayId, ids) =>
       playlistsUi.adoptHolidayAutoIds(holidayId, ids),
     getHolidayAutoIds: () => playlistsUi.getHolidayAutoIds(),
+    getSpecialLabel: () => specialUi.currentLabel(),
+    applySpecialFromServer: (data) => specialUi.applyState(data),
     syncDiscoverFromServer,
     syncRotationFromServer,
     syncContentTogglesFromServer,
@@ -2673,6 +2693,9 @@ suggestionsBackBtn?.addEventListener("click", () => goBack("booth"));
 sonosBackBtn?.addEventListener("click", () => goBack("main"));
 moodBackBtn?.addEventListener("click", () => goBack("main"));
 moodPresetsBackBtn?.addEventListener("click", () => navigateMixPanelBack());
+document.getElementById("special-back")?.addEventListener("click", () =>
+  navigateMixPanelBack()
+);
 genresBackBtn?.addEventListener("click", () => navigateMixPanelBack());
 boothBackBtn?.addEventListener("click", () => goBack("main"));
 joinBackBtn?.addEventListener("click", () => goBack("main"));
@@ -3705,6 +3728,7 @@ loadSettings();
 // Public toggle hydrate immediately — don't wait on Spotify playlist/genre
 // sweeps or phones open looking like Discover / Never-Ending are off.
 void loadAutoFill();
+void specialUi.load();
 void loadPartySettings();
 // Spotify app / Last.fm / HA status: deferred until Settings opens (revealSettings).
 loadVersion();

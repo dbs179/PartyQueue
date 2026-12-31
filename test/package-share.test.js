@@ -115,6 +115,7 @@ test(
         "LICENSE",
         "package-lock.json",
         "package.json",
+        "occasions",
         "playwright.config.mjs",
         "public",
         "README.md",

@@ -10,6 +10,7 @@ public/js/dist/
 npm-debug.log*
 .DS_Store
 data/
+OCCASION-CURSOR-REQUEST.json
 tmp-*
 .tmp-*
 .override-*
@@ -33,6 +34,7 @@ public/banners/*
 !public/banners/pc-banner-karaoke.jpg
 !public/banners/pc-banner-records.jpg
 !public/banners/pc-banner-swinefeld.png
+!public/banners/pc-banner-swinefeld-nye.jpg
 !public/banners/md-banner-vinyl.jpg
 !public/banners/md-banner-speakers.jpg
 !public/banners/md-banner-backyard.jpg

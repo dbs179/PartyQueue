@@ -35,6 +35,7 @@ const STARTER_BANNERS = [
   { src: "pc-banner-karaoke.jpg", dest: "pc-banner-karaoke.jpg" },
   { src: "pc-banner-records.jpg", dest: "pc-banner-records.jpg" },
   { src: "pc-banner-swinefeld.png", dest: "pc-banner-swinefeld.png" },
+  { src: "pc-banner-swinefeld-nye.jpg", dest: "pc-banner-swinefeld-nye.jpg" },
   { src: "md-banner-vinyl.jpg", dest: "md-banner-vinyl.jpg" },
   { src: "md-banner-speakers.jpg", dest: "md-banner-speakers.jpg" },
   { src: "md-banner-backyard.jpg", dest: "md-banner-backyard.jpg" },
@@ -53,6 +54,7 @@ const BANNER_THEME_ORDER = [
   "karaoke",
   "records",
   "swinefeld",
+  "swinefeld-nye",
 ];
 
 /**

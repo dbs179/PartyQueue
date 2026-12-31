@@ -476,7 +476,9 @@ export function createMusicMixUi(els, deps) {
     const playlistsEl = document.getElementById("mix-stat-playlists");
 
     if (moodEl) {
-      if (holidayId && holidayLabel) moodEl.textContent = holidayLabel;
+      const specialLabel = deps.getSpecialLabel?.();
+      if (specialLabel) moodEl.textContent = "Overridden";
+      else if (holidayId && holidayLabel) moodEl.textContent = holidayLabel;
       else {
         const era = eraMood ? DECADE_LABELS[eraMood] : null;
         moodEl.textContent = formatMixHubMoodLine(currentMoodLabel(), era);
@@ -659,6 +661,12 @@ export function createMusicMixUi(els, deps) {
       }
       if ("holidayId" in data) holidayId = data.holidayId || null;
       if ("holidayLabel" in data) holidayLabel = data.holidayLabel || null;
+      if ("specialOccasion" in data) {
+        deps.applySpecialFromServer?.({
+          specialOccasion: data.specialOccasion,
+          label: data.specialOccasionLabel,
+        });
+      }
       if (holidayId) eraMood = null;
       if (Array.isArray(data.holidayAutoPlaylistIds)) {
         deps.adoptHolidayAutoIds?.(holidayId, data.holidayAutoPlaylistIds);

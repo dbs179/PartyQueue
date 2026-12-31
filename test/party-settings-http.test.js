@@ -58,6 +58,8 @@ test("party settings snapshot exposes guest-safe flags only", () => {
     "mixMood",
     "mixHoliday",
     "holidayLabel",
+    "specialOccasion",
+    "specialOccasionLabel",
     "discoverEnabled",
     "showQueueGenre",
     "randomMoodEnabled",

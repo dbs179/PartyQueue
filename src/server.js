@@ -400,6 +400,16 @@ app.use(
     },
   })
 );
+app.use(
+  "/media/occasions",
+  express.static(path.join(__dirname, "..", "data", "occasions"), {
+    fallthrough: false,
+    setHeaders(res) {
+      res.setHeader("Content-Type", "audio/mpeg");
+      res.setHeader("Cache-Control", "public, max-age=3600");
+    },
+  })
+);
 
 const queueBurstLimit = softRateLimit({
   windowMs: 10_000,

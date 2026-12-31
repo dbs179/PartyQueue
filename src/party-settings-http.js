@@ -27,6 +27,10 @@ import {
 import { isPartyOver, setKidsLock } from "./party-rituals.js";
 import { getSameArtistBatchState } from "./same-artist-batch.js";
 import { getNextSpecialSetState } from "./special-set-next.js";
+import {
+  readSpecialOccasion,
+  specialOccasionLabel,
+} from "./occasion-special.js";
 
 /** Vibe-page toggles — public on the LAN (no host PIN). */
 const PUBLIC_VIBE_TOGGLE_KEYS = [
@@ -94,6 +98,8 @@ export function readPartySettingsSnapshot() {
     mixHoliday: holiday.holidayMode,
     holidayId: holiday.holidayId,
     holidayLabel: holiday.holidayLabel,
+    specialOccasion: readSpecialOccasion(),
+    specialOccasionLabel: specialOccasionLabel(),
     discoverEnabled: !!getDiscoverySettings().discoverEnabled,
     showQueueGenre: !!getBrandingSettings().showQueueGenre,
     randomMoodEnabled: !!rotation.randomMoodEnabled,

@@ -119,31 +119,46 @@ async function buildRandomPlan(
     queueWorkWasPreempted(opts.preemptGeneration);
   const m = await getManager();
 
-  const playlists = await buildPlaylistPool();
+  const { specialOccasionTracks } = await import("./occasion-special.js");
+  const special = await specialOccasionTracks();
+  const playlists = special
+    ? [
+        {
+          id: `occasion:${special.id}`,
+          name: special.label,
+          tracks: special.tracks,
+        },
+      ]
+    : await buildPlaylistPool();
   console.log(
-    `[random] pool ready in ${Date.now() - planStarted}ms (${playlists.length} playlist(s))`
+    `[random] pool ready in ${Date.now() - planStarted}ms (${playlists.length} playlist(s))` +
+      (special ? ` [special ${special.id}]` : "")
   );
   const afterPoolAt = Date.now();
   let usable = playlists.filter((p) => (p.tracks || []).length > 0);
 
   // When a specific set of playlist IDs is provided, only draw from those.
   // (null/undefined = draw from all playlists.)
-  if (Array.isArray(playlistIds)) {
+  if (!special && Array.isArray(playlistIds)) {
     const allow = new Set(playlistIds);
     usable = usable.filter((p) => allow.has(p.id));
     if (usable.length === 0) {
       throw new Error("No tracks in the selected playlists.");
     }
   } else if (usable.length === 0) {
-    throw new Error("No tracks found in your playlists.");
+    throw new Error(
+      special
+        ? "No songs in the selected Special occasion."
+        : "No tracks found in your playlists."
+    );
   }
 
   // Genre filter: keep only tracks whose artist falls in an enabled bucket.
   // null/undefined = no filtering. Unresolved artists count as "Other".
   // Holiday mode ignores lanes — the set is the holiday, not holiday-plus-genre.
   const now = opts.now instanceof Date ? opts.now : new Date();
-  const holiday = holidayPack(opts.holidayId);
-  if (!holiday && Array.isArray(genres)) {
+  const holiday = special ? null : holidayPack(opts.holidayId);
+  if (!special && !holiday && Array.isArray(genres)) {
     const enabled = new Set(genres);
     usable = usable
       .map((p) => ({
@@ -168,7 +183,7 @@ async function buildRandomPlan(
 
   // Date windows keep holiday songs out of ordinary Random. A selected holiday
   // chip is the pool: its playlists stay even when the calendar says otherwise.
-  if (!holiday) {
+  if (!special && !holiday) {
     usable = usable.filter((p) => !isOutOfSeasonHolidayPlaylist(p, now));
     usable = usable
       .map((p) => ({
@@ -182,7 +197,7 @@ async function buildRandomPlan(
   // the genre filter, an empty result is NOT an error — the mood's whole point
   // is that the external era top-up covers what the library can't.
   // Holiday mode replaces the decade: the holiday is the only pool constraint.
-  const activeMoodPack = holiday ? null : eraMoodPack(opts.mood);
+  const activeMoodPack = special || holiday ? null : eraMoodPack(opts.mood);
   if (holiday) {
     let chart = [];
     const chartAc = new AbortController();
@@ -414,7 +429,9 @@ async function buildRandomPlan(
     count,
     showcaseArtistKey
       ? 0
-      : Math.max(0, Math.min(50, Math.round(opts.similarCount || 0)))
+      : special
+        ? 0
+        : Math.max(0, Math.min(50, Math.round(opts.similarCount || 0)))
   );
   const similarWant = plan.similarWant;
   const playlistWant = plan.playlistWant;

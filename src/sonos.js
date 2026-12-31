@@ -117,6 +117,7 @@ export {
   SET_REQUEST_SIZE,
   filterSetRequestTracks,
   addPlaylistToQueue,
+  enqueueMeta,
   enqueueHttpAudio,
   insertAnnounceClip,
   parkAnnounceRamp,

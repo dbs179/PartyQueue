@@ -20,6 +20,7 @@ test("isSafeBannerName accepts pc-banner-/md-banner- prefixes", () => {
   assert.equal(isSafeBannerName("pc-banner-vinyl.jpg"), true);
   assert.equal(isSafeBannerName("md-banner-vinyl.jpg"), true);
   assert.equal(isSafeBannerName("pc-banner-swinefeld.png"), true);
+  assert.equal(isSafeBannerName("pc-banner-swinefeld-nye.jpg"), true);
   assert.equal(isSafeBannerName("banner-0abc12.png"), true);
   assert.equal(isSafeBannerName("../evil.png"), false);
 });
@@ -60,6 +61,15 @@ test("bannerSlotForAspect classifies wide vs phone ratios", () => {
   assert.equal(bannerFitsSlot("desktop", "desktop"), true);
   assert.equal(bannerFitsSlot("desktop", "mobile"), false);
   assert.equal(bannerFitsSlot("mobile", "either"), true);
+});
+
+test("bundled NYE Swinefeld banner is a desktop starter", () => {
+  const file = path.resolve("public/banners/pc-banner-swinefeld-nye.jpg");
+  assert.ok(fs.existsSync(file), "NYE desktop starter required");
+  const size = readImageSize(fs.readFileSync(file));
+  assert.ok(size);
+  assert.equal(bannerSlotForAspect(size.width, size.height), "desktop");
+  assert.equal(bannerThemeSlug("pc-banner-swinefeld-nye.jpg"), "swinefeld-nye");
 });
 
 test("readImageSize reads JPEG and PNG headers", () => {

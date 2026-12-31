@@ -72,6 +72,7 @@ try {
   Write-Host "Uploading PartyQueue v$expectedVersion to $RemoteShare ..."
   Invoke-Robocopy (Join-Path $staging "src") (Join-Path $RemoteShare "src")
   Invoke-Robocopy (Join-Path $staging "public") (Join-Path $RemoteShare "public")
+  Invoke-Robocopy (Join-Path $staging "occasions") (Join-Path $RemoteShare "occasions")
   # Dockerfile client-build stage needs scripts/build-client.mjs (and keeps
   # future script deps in sync without listing each file).
   Invoke-Robocopy (Join-Path $staging "scripts") (Join-Path $RemoteShare "scripts")

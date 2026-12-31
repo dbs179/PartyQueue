@@ -1,0 +1,44 @@
+{
+  "id": "owen-bday",
+  "label": "Owen's Birthday",
+  "playlistName": "Owen Bday",
+  "guestLock": true,
+  "clearQueue": false,
+  "mix": "leave",
+  "shoutEvery": { "min": 7, "max": 12 },
+  "tracks": [],
+  "shouts": [
+    {
+      "text": "Birthday set for Owen. If you see him, make some noise.",
+      "file": "occasion-owen-bday-01.mp3"
+    },
+    {
+      "text": "Owen's night. The next few songs are for the birthday champ.",
+      "file": "occasion-owen-bday-02.mp3"
+    },
+    {
+      "text": "Keep it coming for Owen. Cake later, dancing now.",
+      "file": "occasion-owen-bday-03.mp3"
+    },
+    {
+      "text": "Another birthday stretch. Owen gets the loud ones.",
+      "file": "occasion-owen-bday-04.mp3"
+    },
+    {
+      "text": "If Owen wants the next song, the room already knows the answer.",
+      "file": "occasion-owen-bday-05.mp3"
+    },
+    {
+      "text": "Birthday energy check. Owen's party, everybody in.",
+      "file": "occasion-owen-bday-06.mp3"
+    },
+    {
+      "text": "Still Owen's night. Don't let the floor cool off.",
+      "file": "occasion-owen-bday-07.mp3"
+    },
+    {
+      "text": "One more for the birthday. Make Owen hear it from the other room.",
+      "file": "occasion-owen-bday-08.mp3"
+    }
+  ]
+}

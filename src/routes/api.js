@@ -12,6 +12,7 @@ import { registerHostPinRoutes } from "./host-pin.js";
 import { registerGuestRoutes } from "./guests.js";
 import { registerMediaRoutes } from "./media.js";
 import { registerDjRoutes } from "./dj.js";
+import { registerOccasionRoutes } from "./occasions.js";
 
 /**
  * Shared route context from server.js.
@@ -45,4 +46,5 @@ export function registerApiRoutes(app, ctx) {
   registerGuestRoutes(app);
   registerMediaRoutes(app);
   registerDjRoutes(app);
+  registerOccasionRoutes(app);
 }

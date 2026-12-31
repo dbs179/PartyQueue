@@ -23,6 +23,7 @@ import {
   readHolidaySelection,
 } from "../autofill.js";
 import { selectableHolidayId } from "../holidays.js";
+import { listSpecialOccasions, readSpecialOccasion } from "../occasion-special.js";
 import {
   isEndOfNightTrack,
   shouldAnnouncePartyRecap,
@@ -935,8 +936,8 @@ export function registerQueueRoutes(app, ctx) {
         filterExplicit,
         deferAutoStart: djReady,
         preemptGeneration,
-        mood: moodId,
-        holidayId,
+        mood: readSpecialOccasion() ? null : moodId,
+        holidayId: readSpecialOccasion() ? null : holidayId,
       };
       const batchPlan = await sonos.planRandomFromPlaylists(
         parseCount(count),
@@ -1154,6 +1155,8 @@ export function registerQueueRoutes(app, ctx) {
       holidayMode: holiday.holidayMode,
       holidayId: holiday.holidayId,
       holidayLabel: holiday.holidayLabel,
+      specialOccasion: listSpecialOccasions().specialOccasion,
+      specialOccasionLabel: listSpecialOccasions().label,
       discoverEnabled: getDiscoverySettings().discoverEnabled,
       randomMoodEnabled: rotation.randomMoodEnabled,
       randomDecadeEnabled: rotation.randomDecadeEnabled,

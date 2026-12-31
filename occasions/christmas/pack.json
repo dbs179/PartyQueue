@@ -1,0 +1,44 @@
+{
+  "id": "christmas",
+  "label": "Christmas",
+  "playlistName": "Christmas",
+  "guestLock": true,
+  "clearQueue": false,
+  "mix": "leave",
+  "shoutEvery": { "min": 7, "max": 12 },
+  "tracks": [],
+  "shouts": [
+    {
+      "text": "Merry Christmas from the booth. Keep the cocoa close and the chorus louder.",
+      "file": "occasion-christmas-01.mp3"
+    },
+    {
+      "text": "That's the holiday stretch. If you know the words, now is the time.",
+      "file": "occasion-christmas-02.mp3"
+    },
+    {
+      "text": "Christmas night only comes once. Sing like the neighbors already heard you.",
+      "file": "occasion-christmas-03.mp3"
+    },
+    {
+      "text": "Lights up, volume up. This is the part of the year the speakers were waiting for.",
+      "file": "occasion-christmas-04.mp3"
+    },
+    {
+      "text": "If somebody starts a carol, the rest of the room is joining in.",
+      "file": "occasion-christmas-05.mp3"
+    },
+    {
+      "text": "Holiday set still rolling. Grab a refill and stay for the next run.",
+      "file": "occasion-christmas-06.mp3"
+    },
+    {
+      "text": "This is Christmas at our house. Loud, warm, and nobody sitting down for long.",
+      "file": "occasion-christmas-07.mp3"
+    },
+    {
+      "text": "One more holiday pocket. Make it count before the night turns quiet.",
+      "file": "occasion-christmas-08.mp3"
+    }
+  ]
+}
