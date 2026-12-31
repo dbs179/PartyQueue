@@ -5,6 +5,12 @@ import { asyncHandler } from "../http/async-handler.js";
 import { requireHost } from "../host-auth.js";
 import { listOccasionPacks, readOccasionPack } from "../occasion-packs.js";
 import { loadOccasionPack } from "../occasion-load.js";
+import {
+  listSpecialOccasions,
+  setSpecialOccasion,
+} from "../occasion-special.js";
+import { nudgePartySettingsStream } from "../party-settings-http.js";
+import { savePickerSelection } from "../autofill.js";
 
 function packSummary(pack) {
   if (pack.error) return { id: pack.id, error: pack.error };
@@ -23,6 +29,25 @@ function packSummary(pack) {
 
 /** @param {import('express').Express} app */
 export function registerOccasionRoutes(app) {
+  // Pool Special is on the public Vibe page, same as Mood / Genres / Playlists.
+  app.get("/api/occasions/special", (_req, res) => {
+    res.json(listSpecialOccasions());
+  });
+
+  app.post("/api/occasions/special", (req, res) => {
+    try {
+      const body = req.body ?? {};
+      const state = setSpecialOccasion(
+        "specialOccasion" in body ? body.specialOccasion : null
+      );
+      if (state.specialOccasion) savePickerSelection(undefined, undefined, null, null);
+      nudgePartySettingsStream();
+      res.json({ ok: true, ...state });
+    } catch (err) {
+      res.status(400).json({ error: err.message || "Could not save Special." });
+    }
+  });
+
   app.get("/api/occasions", requireHost, (_req, res) => {
     res.json({ packs: listOccasionPacks().map(packSummary) });
   });

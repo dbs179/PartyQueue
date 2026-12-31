@@ -18,6 +18,7 @@ test("isSettingsArea matches settings hub and nested pages", () => {
 test("isMusicMixArea matches mix / mood / genres / playlists", () => {
   assert.equal(isMusicMixArea("mix"), true);
   assert.equal(isMusicMixArea("mood-presets"), true);
+  assert.equal(isMusicMixArea("special"), true);
   assert.equal(isMusicMixArea("genres"), true);
   assert.equal(isMusicMixArea("playlists"), true);
   assert.equal(isMusicMixArea("main"), false);

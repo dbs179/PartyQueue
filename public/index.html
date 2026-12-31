@@ -800,11 +800,18 @@
             <div class="vibe-section-head">
               <p class="vibe-section-heading">
                 <span class="section-label">Pool:</span>
-                <span class="vibe-section-sub">What feeds Random and Never-Ending — moods, genres, and playlists.</span>
+                <span class="vibe-section-sub">What feeds Random and Never-Ending — Special, moods, genres, and playlists.</span>
               </p>
             </div>
             <div class="settings-hub-grid" role="navigation" aria-label="Vibe sections">
-              <button type="button" class="settings-hub-card" data-mix-panel="mood-presets">
+              <button type="button" class="settings-hub-card settings-hub-card-full" data-mix-panel="special">
+                <p class="settings-hub-heading">
+                  <span class="settings-hub-title">Special:</span>
+                  <span class="settings-hub-desc">Overrides Mood.</span>
+                </p>
+                <span class="settings-hub-stat" id="mix-stat-special">Off</span>
+              </button>
+              <button type="button" class="settings-hub-card settings-hub-card-full" data-mix-panel="mood-presets">
                 <p class="settings-hub-heading">
                   <span class="settings-hub-title">Mood:</span>
                   <span class="settings-hub-desc">Presets that pick a genre mix.</span>
@@ -818,7 +825,7 @@
                 </p>
                 <span class="settings-hub-stat" id="mix-stat-genres">—</span>
               </button>
-              <button type="button" class="settings-hub-card settings-hub-card-full" data-mix-panel="playlists">
+              <button type="button" class="settings-hub-card" data-mix-panel="playlists">
                 <p class="settings-hub-heading">
                   <span class="settings-hub-title">Playlists:</span>
                   <span class="settings-hub-desc">Which Spotify playlists feed the pool.</span>
@@ -828,6 +835,29 @@
             </div>
           </div>
           <p id="mood-need-spotify" class="np-empty">Connect Spotify in Settings to pick moods, genres, and playlists.</p>
+        </div>
+      </div>
+
+      <div id="view-special" class="view" hidden>
+        <div class="subpage-head mood-subpage-head">
+          <h2 class="section-label subpage-title">Special</h2>
+          <button id="special-back" type="button" class="subpage-head-link subpage-back">Back</button>
+        </div>
+        <div class="mood-sections" aria-label="Special occasions">
+          <div class="mood-section">
+            <div class="mood-section-head">
+              <p class="mood-section-heading">
+                <span class="section-label">Special:</span>
+                <span class="mood-section-sub">Overrides Mood. Pick one occasion. Tap it again to turn Special off.</span>
+              </p>
+            </div>
+            <div id="special-chips" class="genre-chips genre-presets" role="group" aria-label="Special occasions">
+              <button type="button" class="genre-chip" data-special="christmas" aria-pressed="false" title="Christmas occasion">Christmas</button>
+              <button type="button" class="genre-chip" data-special="owen-bday" aria-pressed="false" title="Owen's birthday occasion">Owen's Birthday</button>
+              <button type="button" class="genre-chip" data-special="nye" aria-pressed="false" title="New Years occasion">New Years</button>
+            </div>
+            <p id="special-status" class="mood-section-sub">Pick one occasion. Tap it again to turn Special off.</p>
+          </div>
         </div>
       </div>
 

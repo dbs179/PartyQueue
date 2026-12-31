@@ -10,6 +10,7 @@ export function isMusicMixArea(name) {
   return (
     name === "mix" ||
     name === "mood-presets" ||
+    name === "special" ||
     name === "genres" ||
     name === "playlists"
   );

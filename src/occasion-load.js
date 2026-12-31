@@ -3,12 +3,6 @@
 // unless the pack asks to merge. The current queue stays unless clearQueue.
 
 import { MetaDataHelper } from "@svrooij/sonos";
-import {
-  getPlaylists,
-  getPlaylistTracks,
-  isUserConnected,
-  rewarmCaches,
-} from "./spotify.js";
 import { getPublicBaseUrl } from "./dj-voice.js";
 import { rememberDjClipScript } from "./dj-night-memory.js";
 import { setRequestsPaused } from "./party-rituals.js";
@@ -21,39 +15,14 @@ import {
   resolveRegion,
 } from "./sonos.js";
 import { buildOccasionQueuePlan } from "./occasion-plan.js";
+import { resolvePackTracks } from "./occasion-tracks.js";
 import {
   installOccasionShoutMedia,
   occasionShoutPublicUrl,
   readOccasionPack,
 } from "./occasion-packs.js";
 
-async function resolvePackTracks(pack, { refresh = false } = {}) {
-  if (pack.tracks.length) return pack.tracks;
-  if (!isUserConnected()) {
-    throw new Error("Connect Spotify, or lock track URIs into the occasion pack.");
-  }
-  if (refresh) await rewarmCaches();
-  const playlists = await getPlaylists({ force: refresh });
-  const wantId = pack.playlistId;
-  const wantName = String(pack.playlistName || "").trim().toLowerCase();
-  const match = playlists.find((pl) => {
-    if (wantId && pl.id === wantId) return true;
-    return wantName && String(pl.name || "").trim().toLowerCase() === wantName;
-  });
-  if (!match) {
-    throw new Error(
-      pack.playlistName
-        ? `Spotify playlist "${pack.playlistName}" was not found. Refresh the playlist cache after creating it.`
-        : `Occasion pack ${pack.id} has no tracks or playlist.`
-    );
-  }
-  const tracks = await getPlaylistTracks(match.id);
-  return tracks.map((t) => ({
-    uri: t.uri,
-    name: t.name || "",
-    artist: t.artist || "",
-  }));
-}
+export { resolvePackTracks };
 
 function snapshotParty() {
   const content = getContentSettings();
