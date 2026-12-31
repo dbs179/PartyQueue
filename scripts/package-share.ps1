@@ -31,6 +31,7 @@ try {
   $includeDirs = @(
     ".github",
     "e2e",
+    "occasions",
     "public",
     "scripts",
     "src",
