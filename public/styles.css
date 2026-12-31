@@ -4115,6 +4115,24 @@ html.pq-subtitle-all-caps .subtitle {
   outline-offset: 1px;
 }
 
+.special-notes-label {
+  display: block;
+  margin: 14px 0 6px;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.special-notes {
+  min-height: 7.5rem;
+  resize: vertical;
+  font: inherit;
+  line-height: 1.35;
+}
+
+.special-send {
+  margin-top: 10px;
+}
+
 .dj-advanced-input,
 .dj-prompt-preview,
 .dj-taglines-input {

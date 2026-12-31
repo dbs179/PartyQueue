@@ -10,6 +10,7 @@ public/js/dist/
 npm-debug.log*
 .DS_Store
 data/
+OCCASION-CURSOR-REQUEST.json
 tmp-*
 .tmp-*
 .override-*

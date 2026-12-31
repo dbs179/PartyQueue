@@ -9,6 +9,10 @@ import {
   listSpecialOccasions,
   setSpecialOccasion,
 } from "../occasion-special.js";
+import {
+  readOccasionCursorRequest,
+  writeOccasionCursorRequest,
+} from "../occasion-cursor-request.js";
 import { nudgePartySettingsStream } from "../party-settings-http.js";
 import { savePickerSelection } from "../autofill.js";
 
@@ -45,6 +49,29 @@ export function registerOccasionRoutes(app) {
       res.json({ ok: true, ...state });
     } catch (err) {
       res.status(400).json({ error: err.message || "Could not save Special." });
+    }
+  });
+
+  // Cursor on the party PC polls this flag. The Special page writes it.
+  app.get("/api/occasions/special/request", (_req, res) => {
+    res.json(readOccasionCursorRequest());
+  });
+
+  app.post("/api/occasions/special/request", (req, res) => {
+    try {
+      const body = req.body ?? {};
+      const occasionId =
+        "occasionId" in body ? body.occasionId : body.specialOccasion;
+      const request = writeOccasionCursorRequest({
+        occasionId,
+        notes: body.notes,
+      });
+      const state = setSpecialOccasion(request.occasionId);
+      savePickerSelection(undefined, undefined, null, null);
+      nudgePartySettingsStream();
+      res.json({ ok: true, request, ...state });
+    } catch (err) {
+      res.status(400).json({ error: err.message || "Could not send the Special request." });
     }
   });
 
