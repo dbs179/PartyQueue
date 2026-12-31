@@ -206,8 +206,9 @@ body {
   margin-bottom: 12px;
 }
 
-/* Same 12px rhythm when Add Random is visible under Clear Queue. */
-#view-main #controls-random:not([hidden]) {
+/* Same 12px rhythm under Clear Queue. The random row stays visible while
+   [hidden] is set, because .controls-block { display: flex } overrides it. */
+#view-main #controls-random {
   margin-top: 12px;
 }
 
