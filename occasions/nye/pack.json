@@ -1,0 +1,44 @@
+{
+  "id": "nye",
+  "label": "New Years",
+  "playlistName": "New Years",
+  "guestLock": true,
+  "clearQueue": false,
+  "mix": "leave",
+  "shoutEvery": { "min": 7, "max": 12 },
+  "tracks": [],
+  "shouts": [
+    {
+      "text": "Last night of the year. Stay loud until the countdown.",
+      "file": "occasion-nye-01.mp3"
+    },
+    {
+      "text": "New Year's Eve stretch. Dance like midnight is already here.",
+      "file": "occasion-nye-02.mp3"
+    },
+    {
+      "text": "Clock's moving. These next songs are for the send-off.",
+      "file": "occasion-nye-03.mp3"
+    },
+    {
+      "text": "If you've got a toast, take it. Then get back to the floor.",
+      "file": "occasion-nye-04.mp3"
+    },
+    {
+      "text": "Year's almost done. Make the speakers earn their keep.",
+      "file": "occasion-nye-05.mp3"
+    },
+    {
+      "text": "Countdown energy. Nobody saving their voice for next year.",
+      "file": "occasion-nye-06.mp3"
+    },
+    {
+      "text": "Last party of the year. Sing the ones you'll remember in January.",
+      "file": "occasion-nye-07.mp3"
+    },
+    {
+      "text": "Almost midnight. Keep the room packed and the volume honest.",
+      "file": "occasion-nye-08.mp3"
+    }
+  ]
+}
